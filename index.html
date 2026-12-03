@@ -1,531 +1,716 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Kitaletsgo.co - Rental Outdoor</title>
-
+    <title>Kitaletsgo.co - Rental & Perlengkapan Outdoor</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
-    <!-- HEADER / NAVBAR (CUKUP SATU) -->
-    <header>
-        <div class="logo">
-            <a href="#beranda" id="navHomeLogo">
-                <img src="images/LOGO KITALETSGO.PNG" alt="Kitaletsgo Logo">
+    <!-- HEADER & NAVIGASI -->
+    <header class="site-header">
+        <div class="header-container">
+            <a href="#" class="brand-logo" id="navHomeLogo">
+                <img src="images/LOGO KITALETSGO.PNG" alt="Logo Kitaletsgo.co">
+                <span>KITALETSGO.CO</span>
             </a>
-        </div>
 
-        <nav>
-            <a href="#beranda" class="nav-store-link">Beranda</a>
-            <a href="#katalog" class="nav-store-link">Katalog</a>
-            <a href="#" id="openAdminBtn" class="admin-nav-btn">Panel Admin</a>
-            <button type="button" id="openCartBtn" class="cart-nav" aria-label="Lihat keranjang">
-                🛒 <span id="cartCount">0</span>
-            </button>
-        </nav>
+            <nav class="main-nav">
+                <a href="#katalog" class="nav-store-link">Katalog</a>
+                <a href="#cara-sewa" class="nav-store-link">Cara Sewa</a>
+                <a href="#kontak" class="nav-store-link">Kontak</a>
+
+                <button type="button" class="nav-admin-btn" id="openAdminBtn">
+                    Panel Admin
+                </button>
+
+                <button type="button" class="nav-cart-btn" id="openCartBtn">
+                    Keranjang (<span id="cartCount">0</span>)
+                </button>
+            </nav>
+        </div>
     </header>
 
-    <!-- WRAPPER HALAMAN PELANGGAN (BERANDA & KATALOG) -->
+    <!-- ========================================
+         HALAMAN UTAMA PELANGGAN (STOREFRONT)
+    ======================================== -->
     <main id="storefrontView">
 
-        <!-- HERO / HOMEPAGE -->
-        <section class="hero" id="beranda">
+        <!-- HERO BANNER -->
+        <section class="hero">
             <div class="hero-content">
-                <p class="hero-label">
-                    KITALETSGO.CO OUTDOOR RENTAL
+                <p class="hero-subtitle">RENTAL & PERLENGKAPAN OUTDOOR JAKARTA</p>
+                <h1>Siap Menemani Setiap Langkah Petualanganmu</h1>
+                <p class="hero-desc">
+                    Sewa tenda, carrier, alat masak, hingga beli perlengkapan pribadi pendakian berkualitas dengan harga bersahabat.
                 </p>
-
-                <h1>
-                    Sewa Alat Outdoor<br>
-                    Untuk Petualanganmu
-                </h1>
-
-                <p class="hero-description">
-                    Sewa peralatan camping dan outdoor berkualitas
-                    untuk menemani setiap perjalananmu.
-                </p>
-
-                <div class="hero-button">
-                    <a href="#katalog" class="btn-primary">
-                        Lihat Katalog
-                    </a>
-                </div>
+                <a href="#katalog" class="hero-cta">Lihat Katalog Sekarang</a>
             </div>
         </section>
 
         <!-- KATALOG PRODUK -->
         <section class="catalog" id="katalog">
             <div class="catalog-header">
-                <p class="catalog-label">PERLENGKAPAN OUTDOOR</p>
-                <h2>Alat Outdoor untuk Petualanganmu</h2>
-                <p>
-                    Pilih berbagai perlengkapan camping dan outdoor
-                    yang tersedia untuk disewa.
-                </p>
+                <p class="catalog-label">KATALOG PERLENGKAPAN</p>
+                <h2>Pilih Perlengkapan Petualanganmu</h2>
+                <p>Tersedia layanan sewa harian dan pembelian perlengkapan pribadi pendakian.</p>
             </div>
 
-            <div class="catalog-search">
-                <input
-                    type="text"
-                    id="searchProduct"
-                    placeholder="Cari perlengkapan outdoor..."
-                    autocomplete="off"
-                >
-                <span class="search-icon">⌕</span>
+            <!-- SEARCH BAR -->
+            <div class="search-box">
+                <input type="text" id="searchProduct" placeholder="Cari nama alat (contoh: tenda, carrier, gas, jaket)...">
             </div>
 
+            <!-- FILTER KATEGORI -->
             <div class="category-filter">
-                <button class="category-btn active" data-category="semua">Semua Alat</button>
-                <button class="category-btn" data-category="pricelist">Pricelist</button>
-                <button class="category-btn" data-category="tenda">Tenda & Shelter</button>
-                <button class="category-btn" data-category="carrier">Tas & Carrier</button>
-                <button class="category-btn" data-category="tidur">Perlengkapan Tidur</button>
-                <button class="category-btn" data-category="pakaian">Pakaian & Aksesori</button>
-                <button class="category-btn" data-category="memasak">Alat Masak</button>
-                <button class="category-btn" data-category="furnitur">Furnitur Camping</button>
-                <button class="category-btn" data-category="penerangan">Penerangan</button>
+                <button type="button" class="category-btn active" data-category="all">Semua</button>
+                <button type="button" class="category-btn" data-category="tenda">Tenda</button>
+                <button type="button" class="category-btn" data-category="carrier">Carrier & Tas</button>
+                <button type="button" class="category-btn" data-category="tidur">Alat Tidur</button>
+                <button type="button" class="category-btn" data-category="pakaian">Pakaian & Aksesoris</button>
+                <button type="button" class="category-btn" data-category="memasak">Alat Masak</button>
+                <button type="button" class="category-btn" data-category="furnitur">Meja & Kursi</button>
+                <button type="button" class="category-btn" data-category="penerangan">Penerangan</button>
+                <button type="button" class="category-btn" data-category="pricelist">Pricelist</button>
             </div>
 
+            <p id="emptySearchMessage" style="display: none; text-align: center; color: #5B6B85; margin: 20px 0;">
+                Produk tidak ditemukan. Coba gunakan kata kunci lain.
+            </p>
 
+            <!-- WRAPPER CAROUSEL MOBILE & GRID DESKTOP -->
             <div class="carousel-wrapper">
-            <button type="button" class="carousel-arrow prev-arrow" id="prevCatalogBtn" aria-label="Geser kiri">&#10094;</button>
-    
-            <div class="product-list" id="productList">
+                <button type="button" class="carousel-arrow prev-arrow" id="prevCatalogBtn" aria-label="Geser kiri">&#10094;</button>
 
-               <!-- TENDA KAPASITAS 4 -->
-                <div class="product-card tend-card" data-category="tenda">
-                    <div class="product-image">
-                        <img src="images/tenda kap 4.jpg" alt="Tenda Camping Kap. 4 Orang">
-                    </div>
-                    <div class="product-info">
-                        <h3>Tenda Camping Kap. 4 Orang</h3>
-                        <p>Tenda double layer nyaman untuk 4 orang, tahan angin dan hujan.</p>
-                        <div class="product-price">Rp50.000 / hari</div>
-                        <button 
-                            class="product-button" 
-                            data-name="Tenda Camping Kap. 4 Orang" 
-                            data-price="50000" 
-                            data-stock="5" 
-                            data-description="Tenda double layer nyaman untuk 4 orang, dilengkapi pasak dan frame lengkap.">
-                            Lihat Detail
-                        </button>
-                    </div>
-                </div>
+                <div class="product-list" id="productList">
 
-                <!-- TENDA KAPASITAS 6 -->
-                <div class="product-card tend-card" data-category="tenda">
-                    <div class="product-image">
-                        <img src="images/tenda kap 6.jpg" alt="Tenda Camping Kap. 6 Orang">
+                    <!-- 1. TENDA KAPASITAS 4 (SEWA) -->
+                    <div class="product-card tend-card" data-category="tenda">
+                        <div class="product-image">
+                            <img src="images/tenda kap 4.jpg" alt="Tenda Camping Kap. 4 Orang">
+                        </div>
+                        <div class="product-info">
+                            <h3>Tenda Camping Kap. 4 Orang</h3>
+                            <p>Tenda double layer nyaman untuk 4 orang, tahan angin dan hujan.</p>
+                            <div class="product-price">Rp50.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Tenda Camping Kap. 4 Orang" 
+                                data-price="50000" 
+                                data-stock="5" 
+                                data-description="Tenda double layer nyaman untuk 4 orang, dilengkapi pasak dan frame lengkap.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Tenda Camping Kap. 6 Orang</h3>
-                        <p>Tenda kapasitas besar untuk rombongan 6 orang dengan ruang luas.</p>
-                        <div class="product-price">Rp65.000 / hari</div>
-                        <button 
-                            class="product-button" 
-                            data-name="Tenda Camping Kap. 6 Orang" 
-                            data-price="65000" 
-                            data-stock="3" 
-                            data-description="Tenda kapasitas besar untuk rombongan hingga 6 orang, tahan cuaca dan mudah didirikan.">
-                            Lihat Detail
-                        </button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 3 -->
-                <div class="product-card" data-category="tidur">
-                    <div class="product-image">
-                        <img src="images/sleepingbag.jpg" alt="Sleeping Bag">
+                    <!-- 2. TENDA KAPASITAS 6 (SEWA) -->
+                    <div class="product-card tend-card" data-category="tenda">
+                        <div class="product-image">
+                            <img src="images/tenda kap 6.jpg" alt="Tenda Camping Kap. 6 Orang">
+                        </div>
+                        <div class="product-info">
+                            <h3>Tenda Camping Kap. 6 Orang</h3>
+                            <p>Tenda kapasitas besar untuk rombongan 6 orang dengan ruang luas.</p>
+                            <div class="product-price">Rp65.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Tenda Camping Kap. 6 Orang" 
+                                data-price="65000" 
+                                data-stock="3" 
+                                data-description="Tenda kapasitas besar untuk rombongan hingga 6 orang, tahan cuaca dan mudah didirikan.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Sleeping Bag</h3>
-                        <p>Sleeping bag untuk menjaga tubuh tetap hangat.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Sleeping Bag" data-price="10000" data-stock="10" data-description="Sleeping bag untuk menjaga tubuh tetap hangat.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 4 -->
-                <div class="product-card" data-category="pakaian">
-                    <div class="product-image">
-                        <img src="images/sarung tangan.jpg" alt="Sarung Tangan">
+                    <!-- 3. SLEEPING BAG (SEWA) -->
+                    <div class="product-card" data-category="tidur">
+                        <div class="product-image">
+                            <img src="images/sleeping bag.jpg" alt="Sleeping Bag">
+                        </div>
+                        <div class="product-info">
+                            <h3>Sleeping Bag</h3>
+                            <p>Sleeping bag polar hangat dan nyaman untuk tidur di suhu dingin.</p>
+                            <div class="product-price">Rp10.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Sleeping Bag" 
+                                data-price="10000" 
+                                data-stock="15" 
+                                data-description="Sleeping bag bahan polar hangat, ringan, dan sudah dicuci bersih.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Sarung Tangan</h3>
-                        <p>Sarung tangan untuk menjaga tangan tetap hangat.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Sarung Tangan" data-price="10000" data-stock="10" data-description="Sarung tangan untuk menjaga tangan tetap hangat.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 5 -->
-                <div class="product-card" data-category="pakaian">
-                    <div class="product-image">
-                        <img src="images/jaket gunung.jpg" alt="Jaket">
+                    <!-- 4. SARUNG TANGAN (JUAL) -->
+                    <div class="product-card" data-category="pakaian">
+                        <div class="product-image">
+                            <img src="images/sarung tangan.jpg" alt="Sarung Tangan">
+                        </div>
+                        <div class="product-info">
+                            <h3>Sarung Tangan</h3>
+                            <p>Sarung tangan hangat untuk pendakian (pembelian putus / hak milik).</p>
+                            <div class="product-price">Rp25.000 (Beli)</div>
+                            <button 
+                                class="product-button" 
+                                data-type="sale"
+                                data-name="Sarung Tangan" 
+                                data-price="25000" 
+                                data-stock="15" 
+                                data-description="Sarung tangan hangat untuk menjaga tangan tetap nyaman di suhu dingin. Produk ini dijual putus (menjadi hak milik pembeli).">
+                                Beli Produk
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Jaket</h3>
-                        <p>Jaket untuk menjaga tubuh tetap hangat.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Jaket" data-price="10000" data-stock="10" data-description="Jaket untuk menjaga tubuh tetap hangat.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 6 -->
-                <div class="product-card" data-category="carrier">
-                    <div class="product-image">
-                        <img src="images/hydropack.jpg" alt="Hydropack">
+                    <!-- 5. JAKET GUNUNG (SEWA) -->
+                    <div class="product-card" data-category="pakaian">
+                        <div class="product-image">
+                            <img src="images/jaket gunung.jpg" alt="Jaket Gunung">
+                        </div>
+                        <div class="product-info">
+                            <h3>Jaket Gunung</h3>
+                            <p>Jaket outdoor windproof dan hangat untuk mendaki gunung.</p>
+                            <div class="product-price">Rp25.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Jaket Gunung" 
+                                data-price="25000" 
+                                data-stock="8" 
+                                data-description="Jaket gunung windproof dengan lapisan dalam hangat, bersih dan siap pakai.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Hydropack</h3>
-                        <p>Hydropack untuk menyimpan air dan menjaga suhu minuman.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Hydropack" data-price="10000" data-stock="10" data-description="Hydropack untuk menyimpan air dan menjaga suhu minuman.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 7 -->
-                <div class="product-card" data-category="carrier">
-                    <div class="product-image">
-                        <img src="images/daypack.jpg" alt="Daypack">
+                    <!-- 6. CARRIER 45-60L (SEWA) -->
+                    <div class="product-card" data-category="carrier">
+                        <div class="product-image">
+                            <img src="images/carier 45-60L.jpg" alt="Carrier 45-60L">
+                        </div>
+                        <div class="product-info">
+                            <h3>Carrier 45-60L</h3>
+                            <p>Tas gunung kapasitas 45–60 liter dengan backsystem ergonomis.</p>
+                            <div class="product-price">Rp30.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Carrier 45-60L" 
+                                data-price="30000" 
+                                data-stock="10" 
+                                data-description="Carrier kapasitas 45-60L nyaman di punggung, dilengkapi raincover.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Daypack</h3>
-                        <p>Daypack untuk membawa barang-barang penting.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Daypack" data-price="10000" data-stock="10" data-description="Daypack untuk membawa barang-barang penting.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 8 -->
-                <div class="product-card" data-category="memasak">
-                    <div class="product-image">
-                        <img src="images/cooking set.jpg" alt="Cooking Set">
+                    <!-- 7. DAYPACK (SEWA) -->
+                    <div class="product-card" data-category="carrier">
+                        <div class="product-image">
+                            <img src="images/daypack.jpg" alt="Daypack">
+                        </div>
+                        <div class="product-info">
+                            <h3>Daypack</h3>
+                            <p>Tas ransel ringan untuk summit attack atau pendakian tektok.</p>
+                            <div class="product-price">Rp15.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Daypack" 
+                                data-price="15000" 
+                                data-stock="10" 
+                                data-description="Daypack kapasitas 20-25L ringan dan praktis untuk pendakian singkat.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Cooking Set</h3>
-                        <p>Cooking set untuk memasak di luar ruangan.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Cooking Set" data-price="10000" data-stock="10" data-description="Cooking set untuk memasak di luar ruangan.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 9 -->
-                <div class="product-card" data-category="memasak">
-                    <div class="product-image">
-                        <img src="images/kompor kotak.jpg" alt="Kompor Kotak">
+                    <!-- 8. HYDROPACK (SEWA) -->
+                    <div class="product-card" data-category="carrier">
+                        <div class="product-image">
+                            <img src="images/hydropack.jpg" alt="Hydropack">
+                        </div>
+                        <div class="product-info">
+                            <h3>Hydropack</h3>
+                            <p>Tas rompi trail running & tektok yang ringkas menempel di badan.</p>
+                            <div class="product-price">Rp20.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Hydropack" 
+                                data-price="20000" 
+                                data-stock="6" 
+                                data-description="Hydropack ringan dengan banyak kompartemen depan untuk pendakian cepat.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Kompor Kotak</h3>
-                        <p>Kompor kotak untuk memasak di luar ruangan.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Kompor Kotak" data-price="10000" data-stock="10" data-description="Kompor kotak untuk memasak di luar ruangan.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 10 -->
-                <div class="product-card" data-category="memasak">
-                    <div class="product-image">
-                        <img src="images/kompor mawar.jpg" alt="Kompor Mawar">
+                    <!-- 9. FLYSHEET (SEWA) -->
+                    <div class="product-card" data-category="tenda">
+                        <div class="product-image">
+                            <img src="images/flysheet.jpg" alt="Flysheet">
+                        </div>
+                        <div class="product-info">
+                            <h3>Flysheet</h3>
+                            <p>Pelindung tambahan atap tenda atau area masak dari hujan dan embun.</p>
+                            <div class="product-price">Rp15.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Flysheet" 
+                                data-price="15000" 
+                                data-stock="8" 
+                                data-description="Flysheet ukuran 3x4 meter waterproof lengkap dengan tali pengikat.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Kompor Mawar</h3>
-                        <p>Kompor mawar untuk memasak di luar ruangan.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Kompor Mawar" data-price="10000" data-stock="10" data-description="Kompor mawar untuk memasak di luar ruangan.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 11 -->
-                <div class="product-card" data-category="memasak">
-                    <div class="product-image">
-                        <img src="images/nesting.jpg" alt="Nesting">
+                    <!-- 10. MATRAS KARET (SEWA) -->
+                    <div class="product-card" data-category="tidur">
+                        <div class="product-image">
+                            <img src="images/matras karet.jpg" alt="Matras Karet">
+                        </div>
+                        <div class="product-info">
+                            <h3>Matras Karet</h3>
+                            <p>Alas tidur spons karet gulung untuk menahan hawa dingin tanah.</p>
+                            <div class="product-price">Rp5.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Matras Karet" 
+                                data-price="5000" 
+                                data-stock="20" 
+                                data-description="Matras spons gulung standar pendakian untuk alas tenda atau tidur.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Nesting</h3>
-                        <p>Nesting untuk memasak di luar ruangan.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Nesting" data-price="10000" data-stock="10" data-description="Nesting untuk memasak di luar ruangan.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <div class="product-card" data-category="memasak">
-                    <div class="product-image">
-                        <img src="images/gas portable.jpg" alt="Gas Portable">
+                    <!-- 11. MATRAS FOIL (SEWA) -->
+                    <div class="product-card" data-category="tidur">
+                        <div class="product-image">
+                            <img src="images/matras foil.jpg" alt="Matras Foil">
+                        </div>
+                        <div class="product-info">
+                            <h3>Matras Foil</h3>
+                            <p>Matras aluminium foil lipat yang ringan dan memantulkan panas tubuh.</p>
+                            <div class="product-price">Rp10.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Matras Foil" 
+                                data-price="10000" 
+                                data-stock="12" 
+                                data-description="Matras aluminium foil dua sisi, ringan dan efektif menahan dingin dari tanah.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Gas Portable</h3>
-                        <p>Gas portable untuk memasak di luar ruangan.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Gas Portable" data-price="10000" data-stock="10" data-description="Gas portable untuk memasak di luar ruangan.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 12 -->
-                <div class="product-card" data-category="tidur">
-                    <div class="product-image">
-                        <img src="images/matras.jpg" alt="Matras">
+                    <!-- 12. COOKING SET / NESTING (SEWA) -->
+                    <div class="product-card" data-category="memasak">
+                        <div class="product-image">
+                            <img src="images/cooking set.jpg" alt="Cooking Set">
+                        </div>
+                        <div class="product-info">
+                            <h3>Cooking Set</h3>
+                            <p>Satu set panci, wajan, dan mangkuk lipat praktis untuk memasak di camp.</p>
+                            <div class="product-price">Rp15.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Cooking Set" 
+                                data-price="15000" 
+                                data-stock="10" 
+                                data-description="Cooking set aluminium anodized lengkap dengan panci, wajan, dan pouch.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Matras</h3>
-                        <p>Matras untuk menjaga tubuh tetap hangat.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Matras" data-price="10000" data-stock="10" data-description="Matras untuk menjaga tubuh tetap hangat.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 13 -->
-                <div class="product-card" data-category="tidur">
-                    <div class="product-image">
-                        <img src="images/matras karet.jpg" alt="matras karet">
+                    <!-- 13. NESTING TNI (SEWA) -->
+                    <div class="product-card" data-category="memasak">
+                        <div class="product-image">
+                            <img src="images/nesting.jpg" alt="Nesting">
+                        </div>
+                        <div class="product-info">
+                            <h3>Nesting</h3>
+                            <p>Wadah masak susun kokoh berbahan aluminium tebal untuk rombongan.</p>
+                            <div class="product-price">Rp15.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Nesting" 
+                                data-price="15000" 
+                                data-stock="8" 
+                                data-description="Nesting susun 3 wadah multifungsi untuk memasak nasi dan lauk di gunung.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Matras Karet</h3>
-                        <p>Matras karet untuk menjaga tubuh tetap hangat.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Matras Karet" data-price="10000" data-stock="10" data-description="Matras karet untuk menjaga tubuh tetap hangat.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 14 -->
-                <div class="product-card" data-category="tidur">
-                    <div class="product-image">
-                        <img src="images/matras foil.jpg" alt="matrasa foil">
+                    <!-- 14. KOMPOR KOTAK (SEWA) -->
+                    <div class="product-card" data-category="memasak">
+                        <div class="product-image">
+                            <img src="images/kompor kotak.jpg" alt="Kompor Kotak">
+                        </div>
+                        <div class="product-info">
+                            <h3>Kompor Kotak</h3>
+                            <p>Kompor portable mini lipat yang ringan dan mudah dimasukkan ke carrier.</p>
+                            <div class="product-price">Rp10.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Kompor Kotak" 
+                                data-price="10000" 
+                                data-stock="12" 
+                                data-description="Kompor kotak portable mini dengan pemantik otomatis dan tas penyimpanan.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Matras Foil</h3>
-                        <p>Matras foil untuk menjaga tubuh tetap hangat.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Matras Foil" data-price="10000" data-stock="10" data-description="Matras foil untuk menjaga tubuh tetap hangat.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 15 -->
-                <div class="product-card" data-category="furnitur">
-                    <div class="product-image">
-                        <img src="images/meja lipat.jpg" alt="Meja Lipat">
+                    <!-- 15. KOMPOR MAWAR (SEWA) -->
+                    <div class="product-card" data-category="memasak">
+                        <div class="product-image">
+                            <img src="images/kompor mawar.jpg" alt="Kompor Mawar">
+                        </div>
+                        <div class="product-info">
+                            <h3>Kompor Mawar</h3>
+                            <p>Kompor gunung dengan pelindung angin kelopak untuk api lebih stabil.</p>
+                            <div class="product-price">Rp15.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Kompor Mawar" 
+                                data-price="15000" 
+                                data-stock="10" 
+                                data-description="Kompor mawar windproof dengan nyala api besar dan stabil di kondisi berangin.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Meja Lipat</h3>
-                        <p>Meja lipat untuk keperluan praktis.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Meja Lipat" data-price="10000" data-stock="10" data-description="Meja lipat untuk keperluan praktis.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 16 -->
-                <div class="product-card" data-category="furnitur">
-                    <div class="product-image">
-                        <img src="images/kursi lipat.jpg" alt="Kursi Lipat">
+                    <!-- 16. GAS PORTABLE (JUAL) -->
+                    <div class="product-card" data-category="memasak">
+                        <div class="product-image">
+                            <img src="images/gas portable.jpg" alt="Gas Portable">
+                        </div>
+                        <div class="product-info">
+                            <h3>Gas Portable</h3>
+                            <p>Tabung gas portable untuk kompor camping (pembelian putus).</p>
+                            <div class="product-price">Rp22.000 (Beli)</div>
+                            <button 
+                                class="product-button" 
+                                data-type="sale"
+                                data-name="Gas Portable" 
+                                data-price="22000" 
+                                data-stock="25" 
+                                data-description="Tabung gas portable untuk bahan bakar kompor kotak maupun kompor mawar. Produk dijual putus.">
+                                Beli Produk
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Kursi Lipat</h3>
-                        <p>Kursi lipat untuk keperluan praktis.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Kursi Lipat" data-price="10000" data-stock="10" data-description="Kursi lipat untuk keperluan praktis.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 17 -->
-                <div class="product-card" data-category="pakaian">
-                    <div class="product-image">
-                        <img src="images/sepatu gunung.jpg" alt="Sepatu Gunung">
+                    <!-- 17. MEJA LIPAT (SEWA) -->
+                    <div class="product-card" data-category="furnitur">
+                        <div class="product-image">
+                            <img src="images/meja lipat.jpg" alt="Meja Lipat">
+                        </div>
+                        <div class="product-info">
+                            <h3>Meja Lipat</h3>
+                            <p>Meja camping lipat ringkas dan kokoh untuk bersantai di area camp.</p>
+                            <div class="product-price">Rp20.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Meja Lipat" 
+                                data-price="20000" 
+                                data-stock="6" 
+                                data-description="Meja lipat portable ringan dengan rangka aluminium dan tas pembawa.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Sepatu Gunung</h3>
-                        <p>Sepatu gunung untuk keperluan hiking.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Sepatu Gunung" data-price="10000" data-stock="10" data-description="Sepatu gunung untuk keperluan hiking.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 18 -->
-                <div class="product-card" data-category="tenda">
-                    <div class="product-image">
-                        <img src="images/flysheet.jpg" alt="Flysheet">
+                    <!-- 18. KURSI LIPAT (SEWA) -->
+                    <div class="product-card" data-category="furnitur">
+                        <div class="product-image">
+                            <img src="images/kursi lipat.jpg" alt="Kursi Lipat">
+                        </div>
+                        <div class="product-info">
+                            <h3>Kursi Lipat</h3>
+                            <p>Kursi camping lipat nyaman untuk menikmati pemandangan alam.</p>
+                            <div class="product-price">Rp15.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Kursi Lipat" 
+                                data-price="15000" 
+                                data-stock="12" 
+                                data-description="Kursi lipat outdoor kuat hingga beban 100 kg, ringkas dilipat.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Flysheet</h3>
-                        <p>Flysheet untuk melindungi diri dari angin dan hujan.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Flysheet" data-price="10000" data-stock="10" data-description="Flysheet untuk melindungi diri dari angin dan hujan.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 19 -->
-                <div class="product-card" data-category="tenda">
-                    <div class="product-image">
-                        <img src="images/tiang flysheet.jpg" alt="Tiang Flysheet">
+                    <!-- 19. HEADLAMP (SEWA) -->
+                    <div class="product-card" data-category="penerangan">
+                        <div class="product-image">
+                            <img src="images/headlamp.jpg" alt="Headlamp">
+                        </div>
+                        <div class="product-info">
+                            <h3>Headlamp</h3>
+                            <p>Lampu kepala LED terang untuk penerangan jalur saat summit atau malam.</p>
+                            <div class="product-price">Rp10.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Headlamp" 
+                                data-price="10000" 
+                                data-stock="15" 
+                                data-description="Headlamp LED terang dan ringan, nyaman dipakai di kepala maupun helm.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Tiang Flysheet</h3>
-                        <p>Tiang flysheet untuk mendukung flysheet.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Tiang Flysheet" data-price="10000" data-stock="10" data-description="Tiang flysheet untuk mendukung flysheet.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 20 -->
-                <div class="product-card" data-category="penerangan">
-                    <div class="product-image">
-                        <img src="images/lampu tenda.jpg" alt="Lampu Tenda">
+                    <!-- 20. LAMPU TENDA (SEWA) -->
+                    <div class="product-card" data-category="penerangan">
+                        <div class="product-image">
+                            <img src="images/lampu tenda.jpg" alt="Lampu Tenda">
+                        </div>
+                        <div class="product-info">
+                            <h3>Lampu Tenda</h3>
+                            <p>Lampu gantung LED hemat daya untuk menerangi bagian dalam tenda.</p>
+                            <div class="product-price">Rp10.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Lampu Tenda" 
+                                data-price="10000" 
+                                data-stock="15" 
+                                data-description="Lampu tenda gantung dengan pengait praktis dan cahaya lembut.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Lampu Tenda</h3>
-                        <p>Lampu tenda untuk penerangan di dalam tenda.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Lampu Tenda" data-price="10000" data-stock="10" data-description="Lampu tenda untuk penerangan di dalam tenda.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 21 -->
-                <div class="product-card" data-category="pakaian">
-                    <div class="product-image">
-                        <img src="images/handwarmer.jpg" alt="Hand Warmer">
+                    <!-- 21. TREKKING POLE (SEWA) -->
+                    <div class="product-card" data-category="pakaian">
+                        <div class="product-image">
+                            <img src="images/treking pole.jpg" alt="Trekking Pole">
+                        </div>
+                        <div class="product-info">
+                            <h3>Trekking Pole</h3>
+                            <p>Tongkat bantu pendakian untuk menjaga keseimbangan dan mengurangi beban lutut.</p>
+                            <div class="product-price">Rp10.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Trekking Pole" 
+                                data-price="10000" 
+                                data-stock="14" 
+                                data-description="Trekking pole teleskopik berbahan duralumin ringan dengan pegangan nyaman.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Hand Warmer</h3>
-                        <p>Hand warmer untuk menjaga tangan tetap hangat.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Hand Warmer" data-price="10000" data-stock="10" data-description="Hand warmer untuk menjaga tangan tetap hangat.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 22 -->
-                <div class="product-card" data-category="pakaian">
-                    <div class="product-image">
-                        <img src="images/handuk.jpg" alt="Handuk">
+                    <!-- 22. SEPATU GUNUNG (SEWA) -->
+                    <div class="product-card" data-category="pakaian">
+                        <div class="product-image">
+                            <img src="images/sepatu gunung.jpg" alt="Sepatu Gunung">
+                        </div>
+                        <div class="product-info">
+                            <h3>Sepatu Gunung</h3>
+                            <p>Sepatu hiking dengan sol anti-slip untuk medan berbatu dan licin.</p>
+                            <div class="product-price">Rp35.000 / hari</div>
+                            <button 
+                                class="product-button" 
+                                data-type="rent"
+                                data-name="Sepatu Gunung" 
+                                data-price="35000" 
+                                data-stock="8" 
+                                data-description="Sepatu gunung grip kuat untuk keamanan pergelangan kaki di jalur terjal.">
+                                Lihat Detail
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Handuk</h3>
-                        <p>Handuk untuk mengeringkan tubuh setelah mandi.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Handuk" data-price="10000" data-stock="10" data-description="Handuk untuk mengeringkan tubuh setelah mandi.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 23 -->
-                <div class="product-card" data-category="pakaian">
-                    <div class="product-image">
-                        <img src="images/buff.jpg" alt="Buff">
+                    <!-- 23. KAOS KAKI (JUAL) -->
+                    <div class="product-card" data-category="pakaian">
+                        <div class="product-image">
+                            <img src="images/kaos kaki.jpg" alt="Kaos Kaki">
+                        </div>
+                        <div class="product-info">
+                            <h3>Kaos Kaki</h3>
+                            <p>Kaos kaki tebal nyaman untuk trekking dan camping (pembelian putus).</p>
+                            <div class="product-price">Rp15.000 (Beli)</div>
+                            <button 
+                                class="product-button" 
+                                data-type="sale"
+                                data-name="Kaos Kaki" 
+                                data-price="15000" 
+                                data-stock="20" 
+                                data-description="Kaos kaki tebal untuk pendakian dan aktivitas outdoor. Produk ini dijual putus (menjadi hak milik pembeli).">
+                                Beli Produk
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Buff</h3>
-                        <p>Buff untuk menjaga leher tetap hangat.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Buff" data-price="10000" data-stock="10" data-description="Buff untuk menjaga leher tetap hangat.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 24 -->
-                <div class="product-card" data-category="tidur">
-                    <div class="product-image">
-                        <img src="images/emergency blanket.jpg" alt="Emergency Blanket">
+                    <!-- 24. BUFF (JUAL) -->
+                    <div class="product-card" data-category="pakaian">
+                        <div class="product-image">
+                            <img src="images/buff.jpg" alt="Buff">
+                        </div>
+                        <div class="product-info">
+                            <h3>Buff</h3>
+                            <p>Penutup wajah dan leher multifungsi dari angin & debu (pembelian putus).</p>
+                            <div class="product-price">Rp15.000 (Beli)</div>
+                            <button 
+                                class="product-button" 
+                                data-type="sale"
+                                data-name="Buff" 
+                                data-price="15000" 
+                                data-stock="25" 
+                                data-description="Buff multifungsi untuk melindungi wajah dan leher dari angin serta debu jalur pendakian. Produk dijual putus.">
+                                Beli Produk
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Emergency Blanket</h3>
-                        <p>Emergency blanket untuk menjaga tubuh tetap hangat.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Emergency Blanket" data-price="10000" data-stock="10" data-description="Emergency blanket untuk menjaga tubuh tetap hangat.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 25 -->
-                <div class="product-card" data-category="pakaian">
-                    <div class="product-image">
-                        <img src="images/kaos kaki.jpg" alt="Kaos Kaki">
+                    <!-- 25. HANDUK (JUAL) -->
+                    <div class="product-card" data-category="tidur">
+                        <div class="product-image">
+                            <img src="images/handuk.jpg" alt="Handuk">
+                        </div>
+                        <div class="product-info">
+                            <h3>Handuk</h3>
+                            <p>Handuk cepat kering (quick dry) ringkas untuk camping (pembelian putus).</p>
+                            <div class="product-price">Rp20.000 (Beli)</div>
+                            <button 
+                                class="product-button" 
+                                data-type="sale"
+                                data-name="Handuk" 
+                                data-price="20000" 
+                                data-stock="15" 
+                                data-description="Handuk traveling cepat kering dan ringan dibawa di dalam carrier. Produk dijual putus.">
+                                Beli Produk
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Kaos Kaki</h3>
-                        <p>Kaos kaki untuk menjaga kaki tetap hangat.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Kaos Kaki" data-price="10000" data-stock="10" data-description="Kaos kaki untuk menjaga kaki tetap hangat.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 26 -->
-                <div class="product-card" data-category="memasak">
-                    <div class="product-image">
-                        <img src="images/kompor.jpg" alt="Kompor">
+                    <!-- 26. HAND WARMER (JUAL) -->
+                    <div class="product-card" data-category="pakaian">
+                        <div class="product-image">
+                            <img src="images/handwarmer.jpg" alt="Hand Warmer">
+                        </div>
+                        <div class="product-info">
+                            <h3>Hand Warmer</h3>
+                            <p>Penghangat tangan instan sekali pakai untuk suhu ekstrem (pembelian putus).</p>
+                            <div class="product-price">Rp10.000 (Beli)</div>
+                            <button 
+                                class="product-button" 
+                                data-type="sale"
+                                data-name="Hand Warmer" 
+                                data-price="10000" 
+                                data-stock="30" 
+                                data-description="Penghangat tangan praktis sekali pakai untuk menahan suhu dingin ekstrem di puncak gunung. Produk dijual putus.">
+                                Beli Produk
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Kompor</h3>
-                        <p>Kompor untuk memasak makanan.</p>
-                        <div class="product-price">Rp10.000 / hari</div>
-                        <button class="product-button" data-name="Kompor" data-price="10000" data-stock="10" data-description="Kompor untuk memasak makanan.">Lihat Detail</button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 27 (PRICELIST) -->
-                <div class="product-card" data-category="pricelist">
-                    <div class="product-image">
-                        <img src="images/PRICE LIST CAMP.jpg" alt="PRICE LIST CAMP">
+                    <!-- 27. EMERGENCY BLANKET (JUAL) -->
+                    <div class="product-card" data-category="tidur">
+                        <div class="product-image">
+                            <img src="images/emergency blanket.jpg" alt="Emergency Blanket">
+                        </div>
+                        <div class="product-info">
+                            <h3>Emergency Blanket</h3>
+                            <p>Selimut darurat penahan hipotermia wajib dibawa mendaki (pembelian putus).</p>
+                            <div class="product-price">Rp15.000 (Beli)</div>
+                            <button 
+                                class="product-button" 
+                                data-type="sale"
+                                data-name="Emergency Blanket" 
+                                data-price="15000" 
+                                data-stock="30" 
+                                data-description="Selimut thermal darurat untuk menjaga suhu tubuh dan mencegah hipotermia. Produk dijual putus.">
+                                Beli Produk
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Daftar Harga Camp</h3>
-                        <p>Brosur daftar harga lengkap paket dan satuan perlengkapan camping.</p>
-                        <div class="product-price">Info Paket & Harga</div>
-                        <button 
-                            class="product-button" 
-                            data-type="pricelist"
-                            data-name="Daftar Harga Camp" 
-                            data-image="images/PRICE LIST CAMP.jpg"
-                            data-description="Berikut adalah rincian daftar harga penyewaan perlengkapan camping Kitaletsgo.co.">
-                            Lihat Brosur
-                        </button>
-                    </div>
-                </div>
 
-                <!-- PRODUK 28 (PRICELIST) -->
-                <div class="product-card" data-category="pricelist">
-                    <div class="product-image">
-                        <img src="images/Pricelist Tektok.png" alt="Pricelist Tektok">
+                    <!-- 28. DAFTAR HARGA CAMP (PRICELIST) -->
+                    <div class="product-card" data-category="pricelist">
+                        <div class="product-image">
+                            <img src="images/PRICE LIST CAMP.jpg" alt="PRICE LIST CAMP">
+                        </div>
+                        <div class="product-info">
+                            <h3>Daftar Harga Camp</h3>
+                            <p>Brosur daftar harga lengkap paket dan satuan perlengkapan camping.</p>
+                            <div class="product-price">Info Paket & Harga</div>
+                            <button 
+                                class="product-button" 
+                                data-type="pricelist"
+                                data-name="Daftar Harga Camp" 
+                                data-image="images/PRICE LIST CAMP.jpg"
+                                data-description="Berikut adalah rincian daftar harga penyewaan perlengkapan camping Kitaletsgo.co.">
+                                Lihat Brosur
+                            </button>
+                        </div>
                     </div>
-                    <div class="product-info">
-                        <h3>Pricelist Tektok</h3>
-                        <p>Brosur daftar harga paket hemat khusus pendakian tektok (1 hari).</p>
-                        <div class="product-price">Info Paket & Harga</div>
-                        <button 
-                            class="product-button" 
-                            data-type="pricelist"
-                            data-name="Pricelist Tektok" 
-                            data-image="images/Pricelist Tektok.png"
-                            data-description="Berikut adalah rincian daftar harga paket pendakian tektok Kitaletsgo.co.">
-                            Lihat Brosur
-                        </button>
+
+                    <!-- 29. PRICELIST TEKTOK (PRICELIST) -->
+                    <div class="product-card" data-category="pricelist">
+                        <div class="product-image">
+                            <img src="images/Pricelist Tektok.png" alt="Pricelist Tektok">
+                        </div>
+                        <div class="product-info">
+                            <h3>Pricelist Tektok</h3>
+                            <p>Brosur daftar harga paket hemat khusus pendakian tektok (1 hari).</p>
+                            <div class="product-price">Info Paket & Harga</div>
+                            <button 
+                                class="product-button" 
+                                data-type="pricelist"
+                                data-name="Pricelist Tektok" 
+                                data-image="images/Pricelist Tektok.png"
+                                data-description="Berikut adalah rincian daftar harga paket pendakian tektok Kitaletsgo.co.">
+                                Lihat Brosur
+                            </button>
+                        </div>
                     </div>
-                </div>
 
                 </div>
 
                 <button type="button" class="carousel-arrow next-arrow" id="nextCatalogBtn" aria-label="Geser kanan">&#10095;</button>
             </div>
-
-            </div>
-
-            <p id="emptySearchMessage" style="display: none;">
-                Produk tidak ditemukan. Coba kata kunci lain.
-            </p>
         </section>
 
         <!-- CARA & SYARAT SEWA -->
         <section class="how-to-rent" id="cara-sewa">
             <div class="catalog-header">
-                <p class="catalog-label">PANDUAN PENYEWAAN</p>
-                <h2>Cara & Syarat Sewa</h2>
-                <p>Ikuti 4 langkah mudah berikut untuk menyewa perlengkapan petualanganmu.</p>
+                <p class="catalog-label">PANDUAN PEMESANAN</p>
+                <h2>Cara & Syarat Sewa / Beli</h2>
+                <p>Ikuti 4 langkah mudah berikut untuk menyewa atau membeli perlengkapan petualanganmu.</p>
             </div>
 
             <div class="steps-grid">
                 <div class="step-card">
                     <div class="step-number">1</div>
-                    <h3>Pilih Alat & Tanggal</h3>
-                    <p>Cari alat di katalog, tentukan tanggal mulai, tanggal selesai, dan jumlah unit yang dibutuhkan.</p>
+                    <h3>Pilih Produk</h3>
+                    <p>Pilih alat sewa (tentukan tanggal mulai & selesai) atau pilih produk beli putus beserta jumlah unitnya.</p>
                 </div>
 
                 <div class="step-card">
@@ -537,22 +722,22 @@
                 <div class="step-card">
                     <div class="step-number">3</div>
                     <h3>Pembayaran & Jaminan</h3>
-                    <p>Lakukan pembayaran DP/Lunas dan siapkan identitas asli (KTP/SIM/Kartu Mahasiswa) sebagai jaminan.</p>
+                    <p>Lakukan pembayaran dan siapkan kartu identitas asli (KTP/SIM/Kartu Mahasiswa) khusus untuk barang sewaan.</p>
                 </div>
 
                 <div class="step-card">
                     <div class="step-number">4</div>
                     <h3>Ambil & Kembalikan</h3>
-                    <p>Ambil perlengkapan di basecamp sesuai jadwal dan kembalikan tepat waktu dalam kondisi baik.</p>
+                    <p>Ambil pesanan di basecamp sesuai jadwal. Barang sewaan wajib dikembalikan tepat waktu dalam kondisi baik.</p>
                 </div>
             </div>
 
             <div class="terms-box">
-                <h3>Ketentuan Penting Penyewaan:</h3>
+                <h3>Ketentuan Penting:</h3>
                 <ul>
-                    <li>Wajib meninggalkan minimal 1 kartu identitas asli yang masih berlaku saat pengambilan barang.</li>
-                    <li>Keterlambatan pengembalian akan dikenakan biaya tambahan sesuai tarif harian yang berlaku.</li>
-                    <li>Kerusakan atau kehilangan perlengkapan selama masa sewa menjadi tanggung jawab penyewa.</li>
+                    <li>Penyewaan alat wajib meninggalkan minimal 1 kartu identitas asli yang masih berlaku saat pengambilan barang.</li>
+                    <li>Produk kategori <strong>Beli</strong> (seperti gas portable, hand warmer, kaos kaki, buff, handuk, sarung tangan, dan emergency blanket) bersifat pembelian putus (menjadi hak milik pembeli).</li>
+                    <li>Keterlambatan pengembalian alat sewa akan dikenakan biaya tambahan sesuai tarif harian yang berlaku.</li>
                 </ul>
             </div>
         </section>
@@ -579,7 +764,55 @@
 
     </main>
 
-    <!-- MODAL DETAIL PRODUK -->
+    <!-- ========================================
+         HALAMAN PANEL ADMIN (TERSEMBUNYI DEFAULT)
+    ======================================== -->
+    <section class="admin-view" id="adminView" style="display: none;">
+        <div class="admin-container">
+            <div class="admin-topbar">
+                <div>
+                    <p class="catalog-label">DASHBOARD PENGELOLA</p>
+                    <h2>Panel Konfirmasi & Riwayat Pesanan</h2>
+                </div>
+                <button type="button" class="btn-back-store" id="backToStoreBtn">
+                    &larr; Kembali ke Halaman Pelanggan
+                </button>
+            </div>
+
+            <!-- TAB NAVIGASI ADMIN -->
+            <div class="admin-tabs">
+                <button type="button" class="admin-tab-btn active" data-tab="pendingTab">
+                    Menunggu Konfirmasi <span class="tab-badge" id="pendingBadge">0</span>
+                </button>
+                <button type="button" class="admin-tab-btn" data-tab="historyTab">
+                    Riwayat Semua Pesanan
+                </button>
+            </div>
+
+            <!-- TAB 1: MENUNGGU KONFIRMASI -->
+            <div class="admin-tab-content" id="pendingTab">
+                <div id="adminOrders" class="orders-list"></div>
+            </div>
+
+            <!-- TAB 2: RIWAYAT PESANAN -->
+            <div class="admin-tab-content" id="historyTab" style="display: none;">
+                <div class="history-filter">
+                    <label for="filterStatus">Filter Status:</label>
+                    <select id="filterStatus">
+                        <option value="Semua">Semua Status</option>
+                        <option value="Menunggu Konfirmasi Admin">Menunggu Konfirmasi Admin</option>
+                        <option value="Terkonfirmasi">Terkonfirmasi</option>
+                        <option value="Ditolak">Ditolak</option>
+                    </select>
+                </div>
+                <div id="historyOrders" class="orders-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         MODAL DETAIL PRODUK / BROSUR PRICELIST
+    ======================================== -->
     <div class="modal" id="productModal">
         <div class="modal-content">
             <button class="modal-close" id="closeModal">&times;</button>
@@ -592,21 +825,24 @@
             <!-- Gambar khusus saat membuka Pricelist -->
             <img id="modalPricelistImg" src="" alt="Preview Pricelist" style="display: none; width: 100%; border-radius: 10px; margin-top: 12px;">
 
-            <!-- Form khusus alat sewa (disembunyikan jika yang dibuka adalah Pricelist) -->
+            <!-- Form alat sewa & produk jual -->
             <div id="modalRentalFields">
                 <p id="modalStock">Stok tersedia: 0 unit</p>
                 <p class="product-price" id="modalPrice">Rp0 / hari</p>
 
-                <label for="rentalStart">Tanggal Mulai Sewa</label>
-                <input type="date" id="rentalStart">
+                <!-- Khusus alat sewa (disembunyikan untuk produk beli putus) -->
+                <div id="modalDateFields">
+                    <label for="rentalStart">Tanggal Mulai Sewa</label>
+                    <input type="date" id="rentalStart">
 
-                <label for="rentalEnd">Tanggal Selesai Sewa</label>
-                <input type="date" id="rentalEnd">
+                    <label for="rentalEnd">Tanggal Selesai Sewa</label>
+                    <input type="date" id="rentalEnd">
+                </div>
 
                 <label for="rentalQuantity">Jumlah Barang</label>
                 <input type="number" id="rentalQuantity" min="1" value="1">
 
-                <p>Total Sewa: <strong id="rentalTotal">Rp0</strong></p>
+                <p><span id="totalLabel">Total Sewa:</span> <strong id="rentalTotal">Rp0</strong></p>
 
                 <button type="button" class="product-button" id="addToCart">
                     Tambahkan ke Keranjang
@@ -617,99 +853,47 @@
         </div>
     </div>
 
-    <!-- DRAWER KERANJANG & CHECKOUT -->
+    <!-- ========================================
+         SLIDE-OVER DRAWER KERANJANG & CHECKOUT
+    ======================================== -->
     <div class="drawer-overlay" id="cartDrawerOverlay">
-        <aside class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer" id="cartDrawer">
             <div class="drawer-header">
-                <div>
-                    <p class="catalog-label" style="margin:0;">PESANAN KAMU</p>
-                    <h2 style="margin:4px 0 0; color:#17384d;">Keranjang & Checkout</h2>
-                </div>
-                <button type="button" class="drawer-close" id="closeCartBtn">&times;</button>
+                <h2>Keranjang Pesanan</h2>
+                <button type="button" class="modal-close" id="closeCartDrawer">&times;</button>
             </div>
 
             <div class="drawer-body">
                 <div id="cartItems">
-                    <p>Keranjang kamu masih kosong.</p>
+                    <p>Keranjang masih kosong.</p>
                 </div>
 
                 <div class="cart-summary">
-                    <div style="display:flex; justify-content:space-between; align-items:center;">
-                        <h3 style="margin:0;">Total Pembayaran</h3>
-                        <p id="cartTotal" style="margin:0;">Rp0</p>
-                    </div>
+                    <p>Total Keseluruhan: <strong id="cartTotal">Rp0</strong></p>
                 </div>
 
-                <div id="checkout" class="drawer-checkout">
-                    <h3>Data Penyewa</h3>
-                    <form id="checkoutForm">
-                        <label for="namaPelanggan">Nama Lengkap</label>
-                        <input type="text" id="namaPelanggan" required placeholder="Masukkan nama lengkap">
+                <form id="checkoutForm" class="checkout-form">
+                    <h3>Data Pemesan</h3>
 
-                        <label for="nomorTelepon">Nomor WhatsApp</label>
-                        <input type="tel" id="nomorTelepon" required placeholder="Contoh: 081234567890">
+                    <label for="customerName">Nama Lengkap</label>
+                    <input type="text" id="customerName" placeholder="Masukkan nama lengkap" required>
 
-                        <label for="alamatPelanggan">Alamat Pengiriman</label>
-                        <textarea id="alamatPelanggan" required placeholder="Masukkan alamat lengkap"></textarea>
+                    <label for="customerPhone">Nomor WhatsApp</label>
+                    <input type="tel" id="customerPhone" placeholder="Contoh: 081234567890" required>
 
-                        <button type="submit" class="btn-checkout-submit">Konfirmasi & Kirim ke WhatsApp</button>
-                    </form>
+                    <label for="customerAddress">Alamat Lengkap / Catatan Pengambilan</label>
+                    <textarea id="customerAddress" rows="3" placeholder="Masukkan alamat atau jam pengambilan di basecamp" required></textarea>
 
-                    <div id="orderStatus"></div>
-                </div>
-            </div>
-        </aside>
-    </div>
+                    <button type="submit" class="product-button">
+                        Konfirmasi & Kirim ke WhatsApp
+                    </button>
+                </form>
 
-    <!-- HALAMAN PANEL ADMIN -->
-    <section id="adminView" class="admin-view" style="display: none;">
-        <div class="admin-container">
-            <div class="admin-topbar">
-                <div>
-                    <p class="catalog-label" style="margin:0;">DASHBOARD PENGELOLA</p>
-                    <h2 style="margin:4px 0 0; color:#17384d;">Panel Admin Kitaletsgo.co</h2>
-                </div>
-                <button type="button" id="backToStoreBtn" class="btn-back-store">
-                    ← Kembali ke Katalog
-                </button>
-            </div>
-
-            <div class="admin-tabs">
-                <button type="button" class="admin-tab-btn active" data-tab="pendingTab">
-                    Menunggu Konfirmasi (<span id="pendingBadge">0</span>)
-                </button>
-                <button type="button" class="admin-tab-btn" data-tab="historyTab">
-                    Riwayat Semua Pesanan
-                </button>
-            </div>
-
-            <div id="pendingTab" class="admin-tab-content">
-                <div id="adminOrders">
-                    <p>Tidak ada pesanan yang menunggu konfirmasi.</p>
-                </div>
-            </div>
-
-            <div id="historyTab" class="admin-tab-content" style="display: none;">
-                <div class="history-filter-bar">
-                    <label for="filterStatus">Filter Status:</label>
-                    <select id="filterStatus">
-                        <option value="Semua">Semua Pesanan</option>
-                        <option value="Menunggu Konfirmasi Admin">Menunggu Konfirmasi</option>
-                        <option value="Terkonfirmasi">Terkonfirmasi</option>
-                        <option value="Ditolak">Ditolak</option>
-                        <option value="Dibatalkan">Dibatalkan</option>
-                    </select>
-                </div>
-
-                <div id="historyOrders">
-                    <p>Belum ada riwayat pesanan.</p>
-                </div>
+                <div id="orderStatus"></div>
             </div>
         </div>
-    </section>
+    </div>
 
     <script src="js/script.js"></script>
-
 </body>
-
 </html>
