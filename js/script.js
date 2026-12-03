@@ -2,40 +2,38 @@
 // 1. FILTER KATEGORI & PENCARIAN PRODUK
 // ========================================
 const categoryButtons = document.querySelectorAll(".category-btn");
+const productCards = document.querySelectorAll(".product-card");
 const productButtons = document.querySelectorAll(".product-list .product-button");
-const catalogCards = document.querySelectorAll(".product-card");
-
 const searchProduct = document.getElementById("searchProduct");
 const emptySearchMessage = document.getElementById("emptySearchMessage");
 
-let selectedCategory = "semua";
+let selectedCategory = "all";
 
 function filterProducts() {
     const keyword = searchProduct.value.toLowerCase().trim();
     let visibleProducts = 0;
 
-    catalogCards.forEach(function(card) {
-        const productName = card.textContent.toLowerCase();
-        const productCategory = card.dataset.category;
+    productCards.forEach(function(card) {
+        const productName = card.querySelector("h3").textContent.toLowerCase();
+        const productDesc = card.querySelector("p").textContent.toLowerCase();
+        const cardCategory = card.dataset.category;
 
-        const matchesCategory =
-            selectedCategory === "semua" ||
-            productCategory === selectedCategory;
+        const matchCategory =
+            selectedCategory === "all" || cardCategory === selectedCategory;
 
-        const matchesSearch = productName.includes(keyword);
+        const matchKeyword =
+            productName.includes(keyword) || productDesc.includes(keyword);
 
-        if (matchesCategory && matchesSearch) {
-            card.style.display = "";
+        if (matchCategory && matchKeyword) {
+            card.style.display = "flex";
             visibleProducts++;
         } else {
             card.style.display = "none";
         }
     });
 
-    if (visibleProducts === 0) {
-        emptySearchMessage.style.display = "block";
-    } else {
-        emptySearchMessage.style.display = "none";
+    if (emptySearchMessage) {
+        emptySearchMessage.style.display = visibleProducts === 0 ? "block" : "none";
     }
 }
 
@@ -52,106 +50,103 @@ categoryButtons.forEach(function(button) {
     });
 });
 
-searchProduct.addEventListener("input", function() {
-    filterProducts();
-});
-
-filterProducts();
-
+searchProduct.addEventListener("input", filterProducts);
 
 // ========================================
-// 2. MODAL DETAIL PRODUK & HITUNG SEWA
+// 2. MODAL PRODUK & KALKULASI SEWA / BELI
 // ========================================
 const productModal = document.getElementById("productModal");
 const closeModal = document.getElementById("closeModal");
-
 const modalName = document.getElementById("modalName");
 const modalDescription = document.getElementById("modalDescription");
 const modalPrice = document.getElementById("modalPrice");
 const modalStock = document.getElementById("modalStock");
-
 const rentalStart = document.getElementById("rentalStart");
 const rentalEnd = document.getElementById("rentalEnd");
 const rentalQuantity = document.getElementById("rentalQuantity");
 const rentalTotal = document.getElementById("rentalTotal");
+const addToCart = document.getElementById("addToCart");
 const modalMessage = document.getElementById("modalMessage");
+
+const modalLabel = document.getElementById("modalLabel");
+const modalPricelistImg = document.getElementById("modalPricelistImg");
+const modalRentalFields = document.getElementById("modalRentalFields");
+const modalDateFields = document.getElementById("modalDateFields");
+const totalLabel = document.getElementById("totalLabel");
 
 let selectedPrice = 0;
 let selectedStock = 0;
+let selectedProductType = "rent"; // "rent", "sale", atau "pricelist"
+let cart = [];
 
-// Helper untuk format tanggal lokal menjadi YYYY-MM-DD
-function formatDateLocal(dateObj) {
-    const year = dateObj.getFullYear();
-    const month = String(dateObj.getMonth() + 1).padStart(2, "0");
-    const day = String(dateObj.getDate()).padStart(2, "0");
-    return year + "-" + month + "-" + day;
-}
-
-// Kunci tanggal mulai agar tidak bisa pilih tanggal kemarin
 function setMinRentalDates() {
     const today = new Date();
-    const todayStr = formatDateLocal(today);
-    rentalStart.min = todayStr;
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const dd = String(today.getDate()).padStart(2, "0");
+    const todayStr = yyyy + "-" + mm + "-" + dd;
 
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    rentalEnd.min = formatDateLocal(tomorrow);
+    rentalStart.min = todayStr;
+    rentalEnd.min = todayStr;
 }
 
-// Saat tanggal mulai berubah, kunci minimal tanggal selesai = H+1 dari tanggal mulai
 rentalStart.addEventListener("change", function() {
     if (rentalStart.value) {
-        const startDate = new Date(rentalStart.value + "T00:00:00");
-        const minEndDate = new Date(startDate);
-        minEndDate.setDate(minEndDate.getDate() + 1);
+        const startDate = new Date(rentalStart.value);
+        startDate.setDate(startDate.getDate() + 1);
+        const yyyy = startDate.getFullYear();
+        const mm = String(startDate.getMonth() + 1).padStart(2, "0");
+        const dd = String(startDate.getDate()).padStart(2, "0");
+        const nextDayStr = yyyy + "-" + mm + "-" + dd;
 
-        const minEndStr = formatDateLocal(minEndDate);
-        rentalEnd.min = minEndStr;
-
-        // Jika tanggal selesai yang sudah dipilih lebih kecil dari minEndStr, reset otomatis
-        if (rentalEnd.value && rentalEnd.value < minEndStr) {
-            rentalEnd.value = "";
-            modalMessage.textContent = "Tanggal selesai disesuaikan (minimal 1 hari setelah tanggal mulai).";
+        rentalEnd.min = nextDayStr;
+        if (rentalEnd.value && rentalEnd.value <= rentalStart.value) {
+            rentalEnd.value = nextDayStr;
         }
     }
     calculateRentalTotal();
 });
 
-const modalLabel = document.getElementById("modalLabel");
-const modalPricelistImg = document.getElementById("modalPricelistImg");
-const modalRentalFields = document.getElementById("modalRentalFields");
-
 productButtons.forEach(function(button) {
     button.addEventListener("click", function() {
         modalName.textContent = button.dataset.name;
         modalDescription.textContent = button.dataset.description;
+        selectedProductType = button.dataset.type || "rent";
 
-        // Cek apakah tombol yang diklik adalah brosur pricelist
-        if (button.dataset.type === "pricelist") {
+        if (selectedProductType === "pricelist") {
             modalLabel.textContent = "BROSUR DAFTAR HARGA";
             modalPricelistImg.src = button.dataset.image;
             modalPricelistImg.style.display = "block";
             modalRentalFields.style.display = "none";
         } else {
-            modalLabel.textContent = "DETAIL PRODUK";
             modalPricelistImg.style.display = "none";
             modalRentalFields.style.display = "block";
 
             selectedPrice = Number(button.dataset.price);
             selectedStock = Number(button.dataset.stock);
             modalStock.textContent = "Stok tersedia: " + selectedStock + " unit";
-
-            modalPrice.textContent =
-                "Rp" + selectedPrice.toLocaleString("id-ID") + " / hari";
-
-            setMinRentalDates();
-
-            rentalStart.value = "";
-            rentalEnd.value = "";
             rentalQuantity.value = 1;
             rentalQuantity.max = selectedStock;
-            rentalTotal.textContent = "Rp0";
             modalMessage.textContent = "";
+
+            if (selectedProductType === "sale") {
+                modalLabel.textContent = "PRODUK JUAL (HAK MILIK)";
+                modalPrice.textContent =
+                    "Rp" + selectedPrice.toLocaleString("id-ID") + " / pcs (Harga Jual)";
+                modalDateFields.style.display = "none";
+                totalLabel.textContent = "Total Beli:";
+                calculateRentalTotal();
+            } else {
+                modalLabel.textContent = "DETAIL ALAT SEWA";
+                modalPrice.textContent =
+                    "Rp" + selectedPrice.toLocaleString("id-ID") + " / hari";
+                modalDateFields.style.display = "block";
+                totalLabel.textContent = "Total Sewa:";
+                setMinRentalDates();
+                rentalStart.value = "";
+                rentalEnd.value = "";
+                rentalTotal.textContent = "Rp0";
+            }
         }
 
         productModal.style.display = "flex";
@@ -162,57 +157,108 @@ closeModal.addEventListener("click", function() {
     productModal.style.display = "none";
 });
 
-productModal.addEventListener("click", function(event) {
+window.addEventListener("click", function(event) {
     if (event.target === productModal) {
         productModal.style.display = "none";
     }
 });
 
 function calculateRentalTotal() {
-    modalMessage.textContent = "";
+    const quantity = Number(rentalQuantity.value) || 0;
 
-    const quantity = Math.max(1, Number(rentalQuantity.value) || 1);
-
-    if (quantity > selectedStock) {
-        modalMessage.textContent =
-            "Stok hanya tersedia " + selectedStock + " unit.";
-        rentalTotal.textContent = "Rp0";
-        return;
+    // Produk jual (beli putus): harga x jumlah unit
+    if (selectedProductType === "sale") {
+        if (quantity < 1) {
+            rentalTotal.textContent = "Rp0";
+            return 0;
+        }
+        const total = selectedPrice * quantity;
+        rentalTotal.textContent = "Rp" + total.toLocaleString("id-ID");
+        return total;
     }
 
-    if (!rentalStart.value || !rentalEnd.value) {
+    // Alat sewa: selisih hari x harga harian x jumlah unit
+    const start = new Date(rentalStart.value);
+    const end = new Date(rentalEnd.value);
+
+    if (!rentalStart.value || !rentalEnd.value || quantity < 1) {
         rentalTotal.textContent = "Rp0";
-        return;
+        return 0;
     }
 
-    const start = new Date(rentalStart.value + "T00:00:00");
-    const end = new Date(rentalEnd.value + "T00:00:00");
-
-    const difference = Math.round(
-        (end - start) / (1000 * 60 * 60 * 24)
-    );
-
+    const difference = (end - start) / (1000 * 60 * 60 * 24);
     if (difference <= 0) {
-        rentalTotal.textContent = "Rp0";
-        modalMessage.textContent = "Tanggal selesai harus minimal 1 hari setelah tanggal mulai.";
-        return;
+        rentalTotal.textContent = "Tanggal selesai harus setelah tanggal mulai";
+        return 0;
     }
 
     const total = difference * selectedPrice * quantity;
     rentalTotal.textContent = "Rp" + total.toLocaleString("id-ID");
+    return total;
 }
 
-rentalStart.addEventListener("input", calculateRentalTotal);
-rentalEnd.addEventListener("input", calculateRentalTotal);
 rentalEnd.addEventListener("change", calculateRentalTotal);
 rentalQuantity.addEventListener("input", calculateRentalTotal);
-rentalQuantity.addEventListener("change", calculateRentalTotal);
 
+addToCart.addEventListener("click", function() {
+    const quantity = Number(rentalQuantity.value);
+    const total = calculateRentalTotal();
+
+    if (quantity < 1) {
+        modalMessage.textContent = "Jumlah barang minimal 1 unit.";
+        return;
+    }
+
+    if (quantity > selectedStock) {
+        modalMessage.textContent = "Jumlah melebihi stok tersedia (" + selectedStock + " unit).";
+        return;
+    }
+
+    if (selectedProductType === "sale") {
+        cart.push({
+            type: "sale",
+            name: modalName.textContent,
+            price: selectedPrice,
+            start: "-",
+            end: "-",
+            days: 0,
+            quantity: quantity,
+            subtotal: total
+        });
+    } else {
+        if (!rentalStart.value || !rentalEnd.value) {
+            modalMessage.textContent = "Silakan pilih tanggal mulai dan selesai sewa terlebih dahulu.";
+            return;
+        }
+        if (total <= 0) {
+            modalMessage.textContent = "Tanggal selesai sewa harus setelah tanggal mulai.";
+            return;
+        }
+
+        const start = new Date(rentalStart.value);
+        const end = new Date(rentalEnd.value);
+        const days = (end - start) / (1000 * 60 * 60 * 24);
+
+        cart.push({
+            type: "rent",
+            name: modalName.textContent,
+            price: selectedPrice,
+            start: rentalStart.value,
+            end: rentalEnd.value,
+            days: days,
+            quantity: quantity,
+            subtotal: total
+        });
+    }
+
+    renderCart();
+    productModal.style.display = "none";
+    openCartDrawer();
+});
 
 // ========================================
-// 3. DATA PESANAN & VALIDASI STOK
+// 3. VALIDASI STOK & BENTROK JADWAL
 // ========================================
-let cart = [];
 let pendingOrders = JSON.parse(
     localStorage.getItem("kitaletsgoPendingOrders") || "[]"
 );
@@ -225,70 +271,63 @@ function savePendingOrders() {
 }
 
 function datesOverlap(startA, endA, startB, endB) {
-    const startDateA = new Date(startA + "T00:00:00");
-    const endDateA = new Date(endA + "T00:00:00");
-    const startDateB = new Date(startB + "T00:00:00");
-    const endDateB = new Date(endB + "T00:00:00");
+    const startDateA = new Date(startA);
+    const endDateA = new Date(endA);
+    const startDateB = new Date(startB);
+    const endDateB = new Date(endB);
 
     return startDateA <= endDateB && endDateA >= startDateB;
 }
 
 function validateOrderStock(order) {
-    const temporaryReservations = JSON.parse(
+    const reservations = JSON.parse(
         localStorage.getItem("kitaletsgoReservations") || "[]"
     );
 
-    for (const item of order.items) {
-        const allProductButtons = document.querySelectorAll(".product-button");
-        let totalStock = null;
+    const stockMap = {};
 
-        allProductButtons.forEach(function(button) {
-            if (button.dataset.name === item.name) {
-                totalStock = Number(button.dataset.stock);
-            }
-        });
-
-        if (totalStock === null || !Number.isFinite(totalStock)) {
-            return "Stok untuk " + item.name +
-                " tidak ditemukan. Periksa data produk.";
+    productButtons.forEach(function(button) {
+        if (button.dataset.stock) {
+            stockMap[button.dataset.name] = Number(button.dataset.stock);
         }
+    });
 
-        const reserved = temporaryReservations
-            .filter(function(reservation) {
-                return (
-                    reservation.name === item.name &&
-                    datesOverlap(
-                        item.start,
-                        item.end,
-                        reservation.start,
-                        reservation.end
-                    )
-                );
+    for (let i = 0; i < order.items.length; i++) {
+        const item = order.items[i];
+        const maxStock = stockMap[item.name] || 0;
+
+        const reservedQuantity = reservations
+            .filter(function(r) {
+                if (r.name !== item.name || r.status !== "Terkonfirmasi") {
+                    return false;
+                }
+                if (item.type === "sale" || r.type === "sale") {
+                    return true;
+                }
+                return datesOverlap(item.start, item.end, r.start, r.end);
             })
-            .reduce(function(sum, reservation) {
-                return sum + Number(reservation.quantity);
+            .reduce(function(sum, r) {
+                return sum + r.quantity;
             }, 0);
 
-        if (reserved + Number(item.quantity) > totalStock) {
-            const available = Math.max(0, totalStock - reserved);
-            return "Stok " + item.name +
-                " tidak mencukupi untuk tanggal " +
-                item.start + " sampai " + item.end +
-                ". Stok tersedia pada periode tersebut: " +
-                available + " unit.";
+        if (reservedQuantity + item.quantity > maxStock) {
+            const remainingStock = Math.max(0, maxStock - reservedQuantity);
+            if (item.type === "sale") {
+                return (
+                    "Stok jual " + item.name + " tidak mencukupi. " +
+                    "Sisa stok: " + remainingStock + " pcs."
+                );
+            }
+            return (
+                "Stok " + item.name + " tidak mencukupi untuk tanggal " +
+                item.start + " s/d " + item.end +
+                ". Sisa stok tersedia: " + remainingStock + " unit."
+            );
         }
-
-        temporaryReservations.push({
-            name: item.name,
-            start: item.start,
-            end: item.end,
-            quantity: Number(item.quantity)
-        });
     }
 
     return null;
 }
-
 
 // ========================================
 // 4. PANEL ADMIN & RIWAYAT PESANAN
@@ -299,6 +338,13 @@ function formatWhatsAppLink(phone) {
         cleaned = "62" + cleaned.slice(1);
     }
     return "https://wa.me/" + cleaned;
+}
+
+function formatItemSummary(item) {
+    if (item.type === "sale") {
+        return item.name + " [BELI] (" + item.quantity + " pcs)";
+    }
+    return item.name + " [SEWA] (" + item.quantity + " unit, " + item.start + " s/d " + item.end + ")";
 }
 
 function renderAdminOrders() {
@@ -333,7 +379,6 @@ function renderAdminOrders() {
 
         title.textContent = order.nama + " (" + order.id + ")";
 
-        // Tampilkan Nomor WhatsApp yang bisa langsung diklik
         contactInfo.innerHTML =
             "<strong>WhatsApp:</strong> <a href='" +
             formatWhatsAppLink(order.nomor) +
@@ -344,11 +389,8 @@ function renderAdminOrders() {
             "<strong>Alamat:</strong> " + (order.alamat || "-");
 
         items.innerHTML =
-            "<strong>Alat Disewa:</strong> " +
-            order.items.map(function(item) {
-                return item.name + " (" + item.quantity + " unit, " +
-                    item.start + " s/d " + item.end + ")";
-            }).join("; ");
+            "<strong>Rincian Pesanan:</strong> " +
+            order.items.map(formatItemSummary).join("; ");
 
         total.innerHTML =
             "<strong>Total Pembayaran:</strong> Rp" +
@@ -470,7 +512,6 @@ function renderOrderHistory() {
 
         title.textContent = order.nama + " — " + order.id + " ";
 
-        // Badge warna sesuai status pesanan
         statusBadge.textContent = order.status;
         statusBadge.className = "status-badge";
         if (order.status === "Terkonfirmasi") {
@@ -485,11 +526,7 @@ function renderOrderHistory() {
         contactInfo.textContent =
             "WA: " + (order.nomor || "-") + " | Alamat: " + (order.alamat || "-");
 
-        items.textContent = order.items.map(function(item) {
-            return item.name + " — " +
-                item.quantity + " unit, " +
-                item.start + " s/d " + item.end;
-        }).join("; ");
+        items.textContent = order.items.map(formatItemSummary).join("; ");
 
         total.textContent =
             "Total: Rp" + order.total.toLocaleString("id-ID");
@@ -504,257 +541,240 @@ function renderOrderHistory() {
     });
 }
 
+const filterStatusEl = document.getElementById("filterStatus");
+if (filterStatusEl) {
+    filterStatusEl.addEventListener("change", renderOrderHistory);
+}
+
+renderAdminOrders();
+renderOrderHistory();
+
 // ========================================
-// 5. KERANJANG SEWA & CHECKOUT WHATSAPP
+// 5. KERANJANG BELANJA & CHECKOUT WHATSAPP
 // ========================================
-const addToCartButton = document.getElementById("addToCart");
 const cartItems = document.getElementById("cartItems");
 const cartTotal = document.getElementById("cartTotal");
-
-addToCartButton.addEventListener("click", function() {
-    if (!rentalStart.value || !rentalEnd.value) {
-        modalMessage.textContent = "Pilih tanggal mulai dan selesai sewa.";
-        return;
-    }
-
-    const start = new Date(rentalStart.value + "T00:00:00");
-    const end = new Date(rentalEnd.value + "T00:00:00");
-
-    const days = Math.round((end - start) / (1000 * 60 * 60 * 24));
-    const quantity = Number(rentalQuantity.value);
-
-    if (days <= 0 || quantity < 1) {
-        modalMessage.textContent = "Periksa kembali tanggal dan jumlah barang.";
-        return;
-    }
-
-    if (quantity > selectedStock) {
-        modalMessage.textContent =
-            "Stok hanya tersedia " + selectedStock + " unit.";
-        return;
-    }
-
-    cart.push({
-        name: modalName.textContent,
-        price: selectedPrice,
-        start: rentalStart.value,
-        end: rentalEnd.value,
-        days: days,
-        quantity: quantity,
-        subtotal: days * selectedPrice * quantity
-    });
-
-    renderCart();
-    productModal.style.display = "none";
-    openCartDrawer();
-});
+const cartCount = document.getElementById("cartCount");
+const checkoutForm = document.getElementById("checkoutForm");
+const orderStatus = document.getElementById("orderStatus");
 
 function renderCart() {
-    let total = 0;
+    cartCount.textContent = cart.length;
     cartItems.innerHTML = "";
 
-    const cartCount = document.getElementById("cartCount");
-    cartCount.textContent = cart.reduce(function(sum, item) {
-        return sum + Number(item.quantity);
-    }, 0);
-
     if (cart.length === 0) {
-        cartItems.innerHTML = "<p>Keranjang kamu masih kosong.</p>";
+        cartItems.innerHTML = "<p>Keranjang masih kosong.</p>";
         cartTotal.textContent = "Rp0";
         return;
     }
 
     cart.forEach(function(item, index) {
-        total += item.subtotal;
+        const card = document.createElement("div");
+        card.className = "cart-item";
 
-        const cartItem = document.createElement("div");
-        cartItem.className = "cart-item";
+        const info = document.createElement("div");
+        const title = document.createElement("h3");
+        const detail = document.createElement("p");
 
-        const details = document.createElement("div");
-        const name = document.createElement("h3");
-        const description = document.createElement("p");
+        title.textContent = item.name;
+        if (item.type === "sale") {
+            detail.textContent =
+                "[BELI] " + item.quantity + " pcs × Rp" +
+                item.price.toLocaleString("id-ID") +
+                " = Rp" + item.subtotal.toLocaleString("id-ID");
+        } else {
+            detail.textContent =
+                "[SEWA] " + item.start + " s/d " + item.end +
+                " (" + item.days + " hari, " + item.quantity + " unit) - Rp" +
+                item.subtotal.toLocaleString("id-ID");
+        }
 
-        name.textContent = item.name;
-        description.textContent =
-            item.quantity + " unit × " + item.days +
-            " hari (" + item.start + " sampai " + item.end + ")";
-
-        details.appendChild(name);
-        details.appendChild(description);
-
-        const price = document.createElement("strong");
-        price.textContent = "Rp" + item.subtotal.toLocaleString("id-ID");
+        info.appendChild(title);
+        info.appendChild(detail);
 
         const removeButton = document.createElement("button");
-        removeButton.className = "remove-cart";
         removeButton.textContent = "Hapus";
+        removeButton.className = "remove-btn";
 
         removeButton.addEventListener("click", function() {
             cart.splice(index, 1);
             renderCart();
         });
 
-        cartItem.appendChild(details);
-        cartItem.appendChild(price);
-        cartItem.appendChild(removeButton);
-
-        cartItems.appendChild(cartItem);
+        card.appendChild(info);
+        card.appendChild(removeButton);
+        cartItems.appendChild(card);
     });
 
-    cartTotal.textContent = "Rp" + total.toLocaleString("id-ID");
-}
+    const grandTotal = cart.reduce(function(sum, item) {
+        return sum + item.subtotal;
+    }, 0);
 
-const checkoutForm = document.getElementById("checkoutForm");
+    cartTotal.textContent = "Rp" + grandTotal.toLocaleString("id-ID");
+}
 
 checkoutForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     if (cart.length === 0) {
-        alert("Keranjang kamu masih kosong!");
+        orderStatus.innerHTML = "<p style='color: #dc2626;'>Keranjang masih kosong. Silakan pilih produk terlebih dahulu.</p>";
         return;
     }
 
-    const nama = document.getElementById("namaPelanggan").value.trim();
-    const nomor = document.getElementById("nomorTelepon").value.trim();
-    const alamat = document.getElementById("alamatPelanggan").value.trim();
+    const nama = document.getElementById("customerName").value.trim();
+    const nomor = document.getElementById("customerPhone").value.trim();
+    const alamat = document.getElementById("customerAddress").value.trim();
 
-    const total = cart.reduce(function(sum, item) {
+    const grandTotal = cart.reduce(function(sum, item) {
         return sum + item.subtotal;
     }, 0);
 
-    let daftarBarang = "";
+    const orderId = "ORD-" + Date.now();
 
-    cart.forEach(function(item, index) {
-        daftarBarang +=
-            "\n" + (index + 1) + ". " + item.name +
-            "\n   Jumlah: " + item.quantity + " unit" +
-            "\n   Durasi: " + item.days + " hari" +
-            "\n   Tanggal: " + item.start + " sampai " + item.end +
-            "\n   Subtotal: Rp" + item.subtotal.toLocaleString("id-ID") +
-            "\n";
-    });
-
-    const pesan =
-        "*PESANAN RENTAL KITALETSGO.CO*\n\n" +
-        "*Data Penyewa*\n" +
-        "Nama: " + nama + "\n" +
-        "WhatsApp: " + nomor + "\n" +
-        "Alamat: " + alamat + "\n\n" +
-        "*Detail Pesanan*\n" +
-        daftarBarang + "\n" +
-        "*Total Pembayaran: Rp" + total.toLocaleString("id-ID") + "*\n\n" +
-        "Halo admin Kitaletsgo.co, saya ingin memesan perlengkapan outdoor tersebut. Mohon konfirmasi ketersediaan barang dan cara pembayarannya. Terima kasih.";
-
-    const nomorAdmin = "6287722863535";
-    const urlWhatsApp =
-        "https://wa.me/" + nomorAdmin +
-        "?text=" + encodeURIComponent(pesan);
-
-    const order = {
-        id: "ORD-" + Date.now(),
+    const newOrder = {
+        id: orderId,
         nama: nama,
         nomor: nomor,
         alamat: alamat,
-        items: cart.map(function(item) {
-            return { ...item };
-        }),
-        total: total,
+        items: cart.slice(),
+        total: grandTotal,
         status: "Menunggu Konfirmasi Admin"
     };
 
-    // Simpan ke daftar pesanan & perbarui tampilan Admin
-    pendingOrders.push(order);
+    pendingOrders.push(newOrder);
     savePendingOrders();
     renderAdminOrders();
     renderOrderHistory();
 
-    // 1. Kosongkan keranjang & perbarui counter 🛒 ke 0
+    const itemText = cart.map(function(item, index) {
+        if (item.type === "sale") {
+            return (index + 1) + ". " + item.name +
+                " [BELI] (" + item.quantity + " pcs) = Rp" +
+                item.subtotal.toLocaleString("id-ID");
+        }
+        return (index + 1) + ". " + item.name +
+            " [SEWA] (" + item.start + " s/d " + item.end +
+            ", " + item.days + " hari, " + item.quantity + " unit) = Rp" +
+            item.subtotal.toLocaleString("id-ID");
+    }).join("\n");
+
+    const message =
+        "Halo Admin Kitaletsgo.co,\n\n" +
+        "Saya ingin mengajukan pesanan:\n" +
+        "ID Pesanan: " + orderId + "\n" +
+        "Nama: " + nama + "\n" +
+        "No. WhatsApp: " + nomor + "\n" +
+        "Alamat/Catatan: " + alamat + "\n\n" +
+        "Rincian Pesanan:\n" +
+        itemText + "\n\n" +
+        "Total Keseluruhan: Rp" + grandTotal.toLocaleString("id-ID") + "\n\n" +
+        "Mohon konfirmasi ketersediaan stok. Terima kasih.";
+
+    // Kosongkan keranjang & form setelah checkout
     cart = [];
     renderCart();
-
-    // 2. Bersihkan form checkout
     checkoutForm.reset();
 
-    // 3. Tampilkan notifikasi sukses yang jelas
-    const orderStatus = document.getElementById("orderStatus");
-    orderStatus.className = "order-success-box";
     orderStatus.innerHTML =
-        "<strong>✅ Pesanan Berhasil Dibuat!</strong>" +
-        "<p>No. Pesanan: <strong>" + order.id + "</strong></p>" +
-        "<p>Status: <span>" + order.status + "</span></p>" +
-        "<p>Silakan lanjutkan konfirmasi di tab WhatsApp yang baru terbuka.</p>";
+        "<div class='order-success-box'>" +
+        "<strong>Pesanan Berhasil Dikirim!</strong><br>" +
+        "ID Pesanan: <b>" + orderId + "</b><br>" +
+        "Status: <i>Menunggu Konfirmasi Admin</i>" +
+        "</div>";
 
-    window.open(urlWhatsApp, "_blank");
+    const whatsappUrl =
+        "https://wa.me/6287722863535?text=" + encodeURIComponent(message);
+
+    window.open(whatsappUrl, "_blank");
 });
 
-
 // ========================================
-// 6. KONTROL TAMPILAN DRAWER & PANEL ADMIN
+// 6. NAVIGASI SLIDE-OVER DRAWER & PANEL ADMIN
 // ========================================
 const storefrontView = document.getElementById("storefrontView");
 const adminView = document.getElementById("adminView");
-const cartDrawerOverlay = document.getElementById("cartDrawerOverlay");
-
-const openCartBtn = document.getElementById("openCartBtn");
-const closeCartBtn = document.getElementById("closeCartBtn");
 const openAdminBtn = document.getElementById("openAdminBtn");
 const backToStoreBtn = document.getElementById("backToStoreBtn");
+const navHomeLogo = document.getElementById("navHomeLogo");
+const navStoreLinks = document.querySelectorAll(".nav-store-link");
+
+const openCartBtn = document.getElementById("openCartBtn");
+const closeCartDrawerBtn = document.getElementById("closeCartDrawer");
+const cartDrawerOverlay = document.getElementById("cartDrawerOverlay");
 
 function openCartDrawer() {
     cartDrawerOverlay.classList.add("active");
+    document.body.style.overflow = "hidden";
 }
 
 function closeCartDrawer() {
     cartDrawerOverlay.classList.remove("active");
+    document.body.style.overflow = "";
 }
 
-openCartBtn.addEventListener("click", openCartDrawer);
-closeCartBtn.addEventListener("click", closeCartDrawer);
+openCartBtn.addEventListener("click", function() {
+    renderCart();
+    openCartDrawer();
+});
 
-cartDrawerOverlay.addEventListener("click", function(e) {
-    if (e.target === cartDrawerOverlay) {
+closeCartDrawerBtn.addEventListener("click", closeCartDrawer);
+
+cartDrawerOverlay.addEventListener("click", function(event) {
+    if (event.target === cartDrawerOverlay) {
         closeCartDrawer();
     }
 });
 
-openAdminBtn.addEventListener("click", function(e) {
-    e.preventDefault();
-    const pin = prompt("Masukkan PIN Admin (Default: 1234):");
-    if (pin === "1234") {
-        storefrontView.style.display = "none";
-        adminView.style.display = "block";
-        renderAdminOrders();
-        renderOrderHistory();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    } else if (pin !== null) {
-        alert("PIN salah!");
+// Buka Panel Admin (dengan proteksi PIN)
+openAdminBtn.addEventListener("click", function() {
+    const pin = prompt("Masukkan PIN Admin (default: 1234):");
+    if (pin !== "1234") {
+        if (pin !== null) {
+            alert("PIN salah! Akses ditolak.");
+        }
+        return;
     }
+
+    storefrontView.style.display = "none";
+    adminView.style.display = "block";
+    renderAdminOrders();
+    renderOrderHistory();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+// Kembali ke halaman pelanggan
 function showStorefront() {
     adminView.style.display = "none";
     storefrontView.style.display = "block";
 }
 
-backToStoreBtn.addEventListener("click", showStorefront);
-document.querySelectorAll(".nav-store-link, #navHomeLogo").forEach(function(link) {
+backToStoreBtn.addEventListener("click", function() {
+    showStorefront();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+navHomeLogo.addEventListener("click", showStorefront);
+
+navStoreLinks.forEach(function(link) {
     link.addEventListener("click", showStorefront);
 });
 
-const adminTabBtns = document.querySelectorAll(".admin-tab-btn");
+// Tab Switcher di dalam Panel Admin
+const adminTabButtons = document.querySelectorAll(".admin-tab-btn");
 const adminTabContents = document.querySelectorAll(".admin-tab-content");
 
-adminTabBtns.forEach(function(btn) {
-    btn.addEventListener("click", function() {
-        adminTabBtns.forEach(function(b) {
-            b.classList.remove("active");
+adminTabButtons.forEach(function(tabBtn) {
+    tabBtn.addEventListener("click", function() {
+        adminTabButtons.forEach(function(btn) {
+            btn.classList.remove("active");
         });
-        adminTabContents.forEach(function(c) {
-            c.style.display = "none";
+        adminTabContents.forEach(function(content) {
+            content.style.display = "none";
         });
 
-        btn.classList.add("active");
-        document.getElementById(btn.dataset.tab).style.display = "block";
+        tabBtn.classList.add("active");
+        const targetId = tabBtn.dataset.tab;
+        document.getElementById(targetId).style.display = "block";
     });
 });
 
@@ -768,7 +788,6 @@ const nextCatalogBtn = document.getElementById("nextCatalogBtn");
 function scrollCatalog(direction) {
     if (!productListEl) return;
 
-    // Matikan sementara scroll-snap agar scrollBy tidak tertahan
     productListEl.style.scrollSnapType = "none";
 
     productListEl.scrollBy({
@@ -776,7 +795,6 @@ function scrollCatalog(direction) {
         behavior: "smooth"
     });
 
-    // Aktifkan kembali scroll-snap setelah animasi geser selesai
     setTimeout(function() {
         productListEl.style.scrollSnapType = "x mandatory";
     }, 400);
@@ -784,10 +802,10 @@ function scrollCatalog(direction) {
 
 if (prevCatalogBtn && nextCatalogBtn) {
     prevCatalogBtn.addEventListener("click", function() {
-        scrollCatalog(-1); // Geser ke kiri
+        scrollCatalog(-1);
     });
 
     nextCatalogBtn.addEventListener("click", function() {
-        scrollCatalog(1);  // Geser ke kanan
+        scrollCatalog(1);
     });
 }
